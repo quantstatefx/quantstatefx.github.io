@@ -1,0 +1,522 @@
+
+
+
+
+  html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuantState FX | Algorithmic Confluence Trading Suite</title>
+    <style>
+        /* ================= GLOBAL STYLES ================= */
+        :root {
+            --bg-color: #0a0e17;
+            --card-bg: #131722;
+            --primary-text: #eaeaea;
+            --secondary-text: #8a8f9c;
+            --accent-blue: #00d2ff;
+            --accent-green: #00FF00;
+            --accent-red: #FF0000;
+            --border-color: #1f2937;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif; /* Changed to match MT4 default */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--primary-text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--accent-blue);
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #ffffff;
+        }
+
+        /* ================= LAYOUT ================= */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: var(--accent-blue);
+            color: #000;
+            font-weight: 700;
+            font-size: 16px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #ffffff;
+            transform: translateY(-2px);
+            color: #000;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-blue);
+            color: #000;
+        }
+
+        /* ================= HEADER / NAV ================= */
+        header {
+            padding: 30px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        .logo span {
+            color: var(--accent-blue);
+        }
+
+        /* ================= HERO SECTION ================= */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: var(--accent-blue);
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--secondary-text);
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* ================= PROBLEM / SOLUTION ================= */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .card h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--accent-red);
+        }
+
+        .card.solution h2 {
+            color: var(--accent-green);
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card li {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            position: relative;
+            color: var(--secondary-text);
+        }
+
+        .card li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent-red);
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        .card.solution li::before {
+            content: "•";
+            color: var(--accent-green);
+        }
+
+        /* ================= SUITE FEATURES ================= */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--secondary-text);
+            font-size: 18px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: var(--accent-blue);
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--secondary-text);
+        }
+
+        /* ================= DASHBOARD PREVIEW (PIXEL PERFECT MOCK) ================= */
+        .dashboard-preview {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 80px;
+            text-align: center;
+        }
+
+        /* The MT4 Sub-Window Simulation */
+        .mt4-subwindow {
+            background-color: #1e2430; /* Slightly lighter than page bg */
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 1px solid #333;
+        }
+
+        /* The Exact Grid Logic from our Code */
+        .mt4-grid {
+            display: grid;
+            /* 60px pair column + 5 x 45px timeframe columns */
+            grid-template-columns: 60px repeat(5, 45px); 
+            gap: 1px; /* The 1px gap we coded */
+            width: fit-content;
+            margin: 0 auto;
+        }
+
+        /* The Tile Styles (Matching ObjectSetInteger code) */
+        .mt4-tile {
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700; /* Matches MT4 Bold text */
+            border: 1px solid #555; /* Simulates BORDER_FLAT */
+        }
+
+        /* Pair Names (Left Column) */
+        .mt4-tile.pair {
+            background-color: #FFFFFF;
+            color: #000000;
+            font-size: 8px;
+            width: 60px;
+            border: 1px solid #00BFFF; /* Matches our blue border setting */
+        }
+
+        /* Timeframe Headers (Top Row) */
+        .mt4-tile.tf-header {
+            background-color: #d3d3d3; /* Matches Gainsboro */
+            color: #000000;
+            width: 45px;
+            font-size: 7px; /* Matches MT4 Header font size */
+        }
+
+        /* Data Tiles (Defaults) */
+        .mt4-tile.data {
+            background-color: #333333; /* Matches clrDarkGray */
+            color: #888888; 
+            width: 45px;
+        }
+
+        /* Active States */
+        .mt4-tile.data.green {
+            background-color: #00FF00; /* Matches clrLime */
+            color: #000000; /* Black text on lime */
+        }
+
+        .mt4-tile.data.red {
+            background-color: #FF0000; /* Matches clrRed */
+            color: #FFFFFF; /* White text on red */
+        }
+
+        /* The empty top-left corner cell */
+        .mt4-tile.corner {
+            background-color: transparent;
+            border: none;
+            width: 60px;
+        }
+
+        /* ================= PRICING / CTA ================= */
+        .pricing {
+            text-align: center;
+            padding: 80px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .price-tag {
+            font-size: 60px;
+            font-weight: 800;
+            color: #fff;
+            margin: 20px 0;
+        }
+
+        .price-tag span {
+            font-size: 24px;
+            color: var(--secondary-text);
+            font-weight: 400;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
+            color: var(--secondary-text);
+            font-size: 14px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            .mt4-subwindow { padding: 10px; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header>
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">QUANT<span>STATE</span> FX</div>
+                <a href="#" class="btn btn-outline">MQL5 Market</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+        <div class="container">
+            <h1>Stop Trading Chop.<br><span>Trade Ignition.</h1>
+            <p>The first algorithmic trading suite built on Pressure State Dynamics. Zero-lag math, strict confluence filtering, and institutional-grade execution logic.</p>
+            <a href="#" class="btn">View The Suite</a>
+        </div>
+    </section>
+
+    <!-- ================= PROBLEM / SOLUTION ================= -->
+    <section class="container">
+        <div class="grid-2">
+            <div class="card">
+                <h2>The Retail Indicator Trap</h2>
+                <ul>
+                    <li>Standard indicators recalculate 10,000 lines of data on every tick, freezing your terminal.</li>
+                    <li>Arrow buffers tied to index shifts cause historical repainting to fake perfect win rates.</li>
+                    <li>Simple "CrossOver" logic generates dozens of fakeout signals in sideways markets.</li>
+                    <li>Incompatible tools that contradict each other on the same chart.</li>
+                </ul>
+            </div>
+            <div class="card solution">
+                <h2>The QuantState Architecture</h2>
+                <ul>
+                    <li>Sequential manual EMA math processes live ticks in 0.0001 milliseconds. Zero CPU drain.</li>
+                    <li>Time-stamped object anchoring eliminates repainting by structural design.</li>
+                    <li>State Engines (Ignition -> Continuation -> Soft Invalidation) filter out market noise.</li>
+                    <li>Modular suite designed for zero overlap. Every tool serves a distinct, non-redundant purpose.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= THE SUITE ================= -->
+    <section class="container">
+        <div class="section-title">
+            <h2>The Confluence Suite</h2>
+            <p>Three non-overlapping algorithms working in perfect unison.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>RSI Momentum Sniper</h3>
+                <p>Catches extreme RSI 2 spikes (70/30) filtered by EMA 10 momentum and strict candle confluence. Designed for high-speed binary execution.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Confluence Core</h3>
+                <p>Validates 3-EMA structural alignment combined with EMA Gap Expansion to ensure the trend is actually accelerating, not just drifting.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚙️</div>
+                <h3>ADX State Engine</h3>
+                <p>Monitors ADX Pressure Ignition, directional acceleration, and Soft Invalidation states to prevent entry during trend exhaustion.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= DASHBOARD PREVIEW (PIXEL PERFECT MOCK) ================= -->
+    <section class="container">
+        <div class="dashboard-preview">
+            <h2 style="margin-bottom: 10px;">The Command Center</h2>
+            <p style="color: var(--secondary-text);">The Confluence Gate Dashboard evaluates Bar 0 live momentum across multiple pairs and timeframes. It only turns Green/Red when all State Engines violently agree.</p>
+            
+            <!-- MT4 Sub-Window Simulation -->
+            <div class="mt4-subwindow">
+                <div class="mt4-grid">
+                    <!-- Top Left Empty Corner -->
+                    <div class="mt4-tile corner"></div>
+                    
+                    <!-- Header Row (Timeframes) -->
+                    <div class="mt4-tile tf-header">M5</div>
+                    <div class="mt4-tile tf-header">M15</div>
+                    <div class="mt4-tile tf-header">M30</div>
+                    <div class="mt4-tile tf-header">H1</div>
+                    <div class="mt4-tile tf-header">H4</div>
+                    
+                    <!-- Row 1: EURUSD -->
+                    <div class="mt4-tile pair">EURUSD</div>
+                    <div class="mt4-tile data">0</div>
+                    <div class="mt4-tile data">0</div>
+                    <div class="mt4-tile data">0</div>
+                    <div class="mt4-tile data">0</div>
+                    <div class="mt4-tile data">0</div>
+                    
+                    <!-- Row 2: GBPUSD (Show active green) -->
+                    <div class="mt4-tile pair">GBPUSD</div>
+                    <div class="mt4-tile data">0</div>
+                    <div class="mt4-tile data">0</div>
+                    <div class="mt4-tile data">0</div>
+                    <div class="mt4-tile data green">45</div>
+                    <div class="mt4-tile data">0</div>
+                    
+                    <!-- Row 3: USDJPY (Show active red) -->
+                    <div class="mt4-tile pair">USDJPY</div>
+                    <div class="mt4-tile data">0</div>
+                    <div class="mt4-tile data">0</div>
+                    <div class="mt4-tile data red">72</div>
+                    <div class="mt4-tile data">0</div>
+                    <div class="mt4-tile data">0</div>
+                    
+                    <!-- Row 4: AUDUSD (Show active green) -->
+                    <div class="mt4-tile pair">AUDUSD</div>
+                    <div class="mt4-tile data">0</div>
+                    <div class="mt4-tile data green">58</div>
+                    <div class="mt4-tile data">0</div>
+                    <div class="mt4-tile data">0</div>
+                    <div class="mt4-tile data">0</div>
+                    
+                    <!-- Row 5: USDCAD (Show active red) -->
+                    <div class="mt4-tile pair">USDCAD</div>
+                    <div class="mt4-tile data">0</div>
+                    <div class="mt4-tile data">0</div>
+                    <div class="mt4-tile data">0</div>
+                    <div class="mt4-tile data red">81</div>
+                    <div class="mt4-tile data">0</div>
+                    
+                    <!-- Row 6: USDCHF -->
+                    <div class="mt4-tile pair">USDCHF</div>
+                    <div class="mt4-tile data">0</div>
+                    <div class="mt4-tile data">0</div>
+                    <div class="mt4-tile data">0</div>
+                    <div class="mt4-tile data">0</div>
+                    <div class="mt4-tile data">0</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section class="pricing">
+        <div class="container">
+            <h2>Unlock the Full Suite</h2>
+            <p>One-time purchase. Lifetime updates. No subscriptions.</p>
+            
+            <div class="price-tag">$99 <span>USD</span></div>
+            
+            <p style="color: var(--secondary-text); margin-bottom: 30px;">* Includes RSI Sniper, Confluence Core, ADX Engine, and the Multi-Pair Dashboard.</p>
+
+            <a href="#" class="btn" style="margin-right: 15px;">Purchase on MQL5</a>
+            <a href="#" class="btn btn-outline">Download Free Lite Version</a>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuantState FX. All rights reserved.</p>
+            <p style="margin-top: 10px; font-size: 12px;">*Hypothetical performance results have many inherent limitations. This is an analytical tool, not a guarantee of income.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+```
